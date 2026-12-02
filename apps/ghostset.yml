@@ -1,0 +1,22 @@
+# App-stream config for GhostSet (lifting log; your last session is the opponent). Read by the weekly drafter.
+# Skeleton only: no `clips:` yet, so the drafter reports "nothing to draft" until GhostSet storyboards exist
+# (video/clips/ holds WildFocus ones). Next step: a design session for 2-3 clips (ghost race, record break, beat-last-time).
+name: GhostSet
+repo: focalstudio/ghostset
+ref: dev
+icon: assets/images/icon.png   # in `repo`; the end card's icon
+concept: Your last workout is the one to beat. A private lifting log with no account, no cloud and no paywall.
+mood: [driven, playful, no-nonsense]
+style: bold flat colour on near-black, hand-drawn orange accents, a ghost
+palette:
+  accent: "#E8562A"
+  page: "#111111"
+cadence: 2 per week
+paused: true   # until clips exist and the app is live in the App Store; set false then
+days: [tue, thu]
+time: "18:00"
+caption_cta: Free on iOS. No account, no paywall.
+links:
+  app_store: TODO     # paste the App Store URL once the listing is live
+  play_store: TODO
+ai_label: false
