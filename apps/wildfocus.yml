@@ -119,6 +119,16 @@ clips:
       - "Pomodoro break timer: five minutes off, with company | WildFocus"
       - "Take a 5 minute break: someone is already here | WildFocus"
       - "5 minute break: five minutes is enough | WildFocus"
+  wind_down:
+    styles: [paper, storybook]
+    hooks:
+      - One last session before the day is done.
+      - The light goes golden, the timer hits zero, and everyone settles in.
+      - End the day with one calm focus session.
+    titles:
+      - "Evening focus timer: one last session before the day is done | WildFocus"
+      - "Cozy 25 minute focus session as the day winds down | WildFocus"
+      - "Wind down after work: one calm focus session | WildFocus"
 caption_cta: Free on iOS and Android.
 links:
   app_store: https://apps.apple.com/us/app/pomodoro-timer-wild-focus/id6768295599
