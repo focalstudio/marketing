@@ -2,8 +2,8 @@
 stream: app
 platforms: [x, youtube, bluesky, tiktok, threads, instagram]
 at: 2026-10-28T20:00:00Z
-media: wildfocus/wildfocus-phone-down-appart-pond.mp4
-thumb: wildfocus/wildfocus-phone-down-appart-pond.png
+media: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-phone-down-appart-pond.mp4
+thumb: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-phone-down-appart-pond.png
 title: "Phone down. Wait. | WildFocus"
 ---
 Phone down. Wait. Watch who shows up.

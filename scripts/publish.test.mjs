@@ -64,7 +64,7 @@ test("validate rejects bad posts", () => {
   assert.match(errs(ok, "x".repeat(301)), /bluesky: 301\/300 graphemes/);
   assert.match(errs(ok, "Hi\n<!-- threads -->\nThere"), /override <!-- threads --> is not in platforms/);
   assert.match(errs(ok, "Hi", "queue/t.md"), /queue\/YYYY-Www/);
-  assert.match(errs(`${ok}\nmedia: ../secret.mp4`), /path in focalstudio\/media/);
+  assert.match(errs(`${ok}\nmedia: ../secret.mp4`), /media branch of focalstudio\/marketing/);
 });
 
 test("platforms with enabled: false are refused", () => {
@@ -115,7 +115,7 @@ test("Buffer input: customScheduled, AI flag always false, video asset without t
   assert.equal(input.schedulingType, "automatic");
   assert.equal(input.needsApproval, false);
   assert.equal(input.dueAt, "2026-10-09T12:10:00.000Z");
-  assert.deepEqual(input.assets, [{ video: { url: "https://raw.githubusercontent.com/focalstudio/media/main/wf/a.mp4" } }]);
+  assert.deepEqual(input.assets, [{ video: { url: "https://raw.githubusercontent.com/focalstudio/marketing/media/wf/a.mp4" } }]);
   assert.deepEqual(input.metadata, { youtube: { title: "T", categoryId: "22", privacy: "public", madeForKids: false, isAiGenerated: false } });
   assert.equal(input.schedulingType, "automatic");
 });

@@ -2,8 +2,8 @@
 stream: app
 platforms: [x, youtube, bluesky, tiktok, threads, instagram]
 at: 2026-10-26T20:00:00Z
-media: wildfocus/wildfocus-short-break-appart.mp4
-thumb: wildfocus/wildfocus-short-break-appart.png
+media: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-short-break-appart.mp4
+thumb: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-short-break-appart.png
 title: "Five minutes off, with company | WildFocus"
 ---
 Five minutes off, and the meadow keeps you company.

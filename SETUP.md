@@ -96,8 +96,9 @@ Monday at 06:17 UTC. To run it by hand: `gh workflow run refresh-tokens.yml --re
 3. Secret: `DEVTO_API_KEY`.
 
 ## 5. Video hosting: done
-Videos are committed to the public `focalstudio/media` repo and served from
-`https://raw.githubusercontent.com/focalstudio/media/main/<file>`. Buffer needs a direct,
+Videos are committed to the `media` branch of this public repo and served from
+`https://raw.githubusercontent.com/focalstudio/marketing/media/<file>`. (Files pushed before 2026-12 stay in the
+archived `focalstudio/media` repo; their posts carry the full URL.) Buffer needs a direct,
 public, non-redirecting HTTPS URL, and GitHub release downloads redirect, so raw URLs are
 used instead. No Cloudflare account and no extra secrets. Keep each file under 50 MB.
 

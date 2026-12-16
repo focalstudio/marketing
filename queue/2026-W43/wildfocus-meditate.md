@@ -2,8 +2,8 @@
 stream: app
 platforms: [x, youtube, bluesky, tiktok, threads, instagram]
 at: 2026-10-19T20:00:00Z
-media: wildfocus/wildfocus-meditate.mp4
-thumb: wildfocus/wildfocus-meditate.png
+media: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-meditate.mp4
+thumb: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-meditate.png
 title: "A rabbit, a breeze, nowhere to be | WildFocus"
 ---
 A rabbit, a breeze, nowhere to be. Then a fox, a deer and a hedgehog sit down too.

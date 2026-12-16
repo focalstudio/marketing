@@ -2,8 +2,8 @@
 stream: app
 platforms: [x, youtube, bluesky, tiktok, threads, instagram]
 at: 2026-11-16T20:00:00Z
-media: wildfocus/wildfocus-picnic-for-four-pixel.mp4
-thumb: wildfocus/wildfocus-picnic-for-four-pixel.jpg
+media: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-picnic-for-four-pixel.mp4
+thumb: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-picnic-for-four-pixel.jpg
 title: "Put your phone down: a cozy picnic with friends | WildFocus"
 ---
 Put the phone down. Your friends are here.

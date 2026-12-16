@@ -1,11 +1,12 @@
-// Push one final clip or image to the public focalstudio/media repo. Plain Node 22, no dependencies.
+// Push one final clip or image to the `media` branch of the public focalstudio/marketing repo. Plain Node 22, no dependencies.
 //
 //   node scripts/push-media.mjs <file> [app] [--force]
 //
 // <file> is a path, or a bare name in MEDIA_DIR (default ~/Desktop/FOCAL STUDIO/Focal_studio/media/final_videos).
 // It lands at <app>/<clean-name> (app defaults to wildfocus) and prints the `media:` line for the queue post.
 // Finals only, and never delete them: git history keeps the bytes anyway, and IG and Threads fetch late.
-// Uploads through the GitHub contents API with your `gh` login, so no clone of the media repo is needed.
+// Uploads through the GitHub contents API with your `gh` login, so no clone of the media branch is needed.
+// Files pushed before 2026-12 are in the archived focalstudio/media repo (read-only); see hasLegacy.
 
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -13,9 +14,11 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync 
 import { homedir, tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { isImage, isVideo, MAX_MEDIA, MEDIA_BASE } from "./publish.mjs";
+import { isImage, isVideo, LEGACY_MEDIA_BASE, MAX_MEDIA, MEDIA_BASE } from "./publish.mjs";
 
-const REPO = "focalstudio/media";
+const REPO = "focalstudio/marketing";
+const BRANCH = "media";
+const LEGACY_REPO = "focalstudio/media";
 const MEDIA_DIR = process.env.MEDIA_DIR || join(homedir(), "Desktop", "FOCAL STUDIO", "Focal_studio", "media", "final_videos");
 
 // "Stop Scrolling(1).MP4" -> "stop-scrolling-1.mp4": raw URLs stay readable and need no escaping.
@@ -38,9 +41,9 @@ export function refusal(file, size) {
 // The sha GitHub reports for a file: the git blob hash of its bytes.
 const blobSha = (buf) => createHash("sha1").update(`blob ${buf.length}\0`).update(buf).digest("hex");
 
-function remoteSha(path) {
+function remoteSha(path, repo = REPO, ref = BRANCH) {
   try {
-    return execFileSync("gh", ["api", `repos/${REPO}/contents/${path}`, "--jq", ".sha"], {
+    return execFileSync("gh", ["api", `repos/${repo}/contents/${path}${ref ? `?ref=${ref}` : ""}`, "--jq", ".sha"], {
       encoding: "utf8",
       stdio: ["ignore", "pipe", "pipe"],
     }).trim();
@@ -50,9 +53,15 @@ function remoteSha(path) {
   }
 }
 
-// True when <path> is already in the media repo. draft-week adopts such files instead of re-pushing: renders of
+// True when <path> is already on the media branch. draft-week adopts such files instead of re-pushing: renders of
 // one unit are never byte-identical, and the file is public and may already be referenced by a published post.
 export const hasRemote = (path) => remoteSha(path) !== "";
+
+// True when <path> is in the archived focalstudio/media repo (default branch). Read-only: nothing is pushed there.
+export const hasLegacy = (path) => remoteSha(path, LEGACY_REPO, "") !== "";
+
+// The full URL of a legacy file, as a post must carry it once MEDIA_BASE points at the new home.
+export const legacyUrl = (path) => LEGACY_MEDIA_BASE + path.split("/").map(encodeURIComponent).join("/");
 
 export function main(argv) {
   const force = argv.includes("--force");
@@ -84,7 +93,7 @@ export function main(argv) {
     const dir = mkdtempSync(join(tmpdir(), "push-media-"));
     try {
       const body = join(dir, "body.json");
-      writeFileSync(body, JSON.stringify({ message: `${sha ? "update" : "add"} ${path}`, content: buf.toString("base64"), ...(sha && { sha }) }));
+      writeFileSync(body, JSON.stringify({ message: `${sha ? "update" : "add"} ${path}`, branch: BRANCH, content: buf.toString("base64"), ...(sha && { sha }) }));
       execFileSync("gh", ["api", "-X", "PUT", `repos/${REPO}/contents/${path}`, "--input", body, "--silent"], { stdio: "inherit" });
     } finally {
       rmSync(dir, { recursive: true, force: true });

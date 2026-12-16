@@ -2,8 +2,8 @@
 stream: app
 platforms: [x, youtube, bluesky, tiktok, threads, instagram]
 at: 2026-10-25T20:00:00Z
-media: wildfocus/wildfocus-stay-awhile-appart.mp4
-thumb: wildfocus/wildfocus-stay-awhile-appart.png
+media: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-stay-awhile-appart.mp4
+thumb: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-stay-awhile-appart.png
 title: "Sit still and the meadow comes to you | WildFocus"
 ---
 Sit still for one session and the meadow comes to you.

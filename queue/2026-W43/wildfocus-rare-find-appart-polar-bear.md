@@ -2,8 +2,8 @@
 stream: app
 platforms: [x, youtube, bluesky, tiktok, threads, instagram]
 at: 2026-10-23T20:00:00Z
-media: wildfocus/wildfocus-rare-find-appart-polar-bear.mp4
-thumb: wildfocus/wildfocus-rare-find-appart-polar-bear.png
+media: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-rare-find-appart-polar-bear.mp4
+thumb: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-rare-find-appart-polar-bear.png
 title: "Seven days of focus. Then this showed up | WildFocus"
 ---
 Seven days of focus. Then this showed up.

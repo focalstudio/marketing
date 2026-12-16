@@ -23,7 +23,7 @@ One file per post: `queue/YYYY-Www/<slug>.md`, with YAML frontmatter and the pos
 stream: kit                    # kit (developers) or app (consumers)
 platforms: [x, bluesky, threads]
 at: 2026-10-12T09:00:00Z       # ISO 8601, UTC
-media: wildfocus/rabbit.mp4    # optional: a path in focalstudio/media, or an https URL (push with scripts/push-media.mjs)
+media: wildfocus/rabbit.mp4    # optional: a path on the media branch, or an https URL (push with scripts/push-media.mjs)
 thumb: wildfocus/rabbit.png    # optional: Reels cover, Bluesky link-card image (Buffer ignores it)
 title: Rabbit focus            # YouTube, TikTok and dev.to; Bluesky card title
 article: false                 # true for a dev.to article; the body is then the article
@@ -100,7 +100,7 @@ depend on earlier frames: they're then rendered in order, with `reset` and `adva
 
 ```
 node scripts/draft-week.mjs --dry-run   # what next week would get, and how many unused units are left
-node scripts/draft-week.mjs             # render, push to focalstudio/media, write queue/<next week>/
+node scripts/draft-week.mjs             # render, push to the media branch, write queue/<next week>/
 ```
 
 A post's video is a **unit**: clip × style × variant (a clip's optional `VARIANTS`). The drafter never repeats a
@@ -116,7 +116,7 @@ picks, renders nothing and opens no PR).
    story clip per active app, in the paper and storybook styles. It may only add `video/clips/<name>.py` and `.md` and the `clips:` entry in `apps/<app>.yml`.
    If it touches anything else, the clip doesn't render, or the tests fail with it, the story is dropped. A failed
    story never blocks the week; the existing pool carries on.
-2. **Draft.** `draft-week.mjs` renders next week's posts, pushes the finals to `focalstudio/media` and writes
+2. **Draft.** `draft-week.mjs` renders next week's posts, pushes the finals to the `media` branch and writes
    `queue/<week>/`. `publish.mjs plan` validates the queue.
 3. **PR.** The bot opens (or updates) `chore: queue <week>` from `chore/queue-<week>`. The body has each post's cover
    still, title and slot, plus the new story's prompt ([scripts/queue-pr.mjs](scripts/queue-pr.mjs) `body`).

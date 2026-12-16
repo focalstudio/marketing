@@ -28,7 +28,7 @@ test("prBody: a cover still per post, and the new story when there is one", () =
   const posts = [{ file: "queue/2026-W44/a.md", title: "T", at: "2026-10-26T20:00:00Z", thumb: "wildfocus/a.png" }];
   const body = prBody("2026-W44", posts, "# Story\nPrompt");
   assert.match(body, /1 post\./);
-  assert.match(body, /!\[\]\(https:\/\/raw\.githubusercontent\.com\/focalstudio\/media\/main\/wildfocus\/a\.png\)/);
+  assert.match(body, /!\[\]\(https:\/\/raw\.githubusercontent\.com\/focalstudio\/marketing\/media\/wildfocus\/a\.png\)/);
   assert.match(body, /## New story\n\n# Story/);
   assert.doesNotMatch(prBody("2026-W44", posts, ""), /New story/);
 });

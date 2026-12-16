@@ -2,8 +2,8 @@
 stream: app
 platforms: [x, youtube, bluesky, tiktok, threads, instagram]
 at: 2026-10-31T20:00:00Z
-media: wildfocus/wildfocus-rare-find-appart-snow-leopard.mp4
-thumb: wildfocus/wildfocus-rare-find-appart-snow-leopard.png
+media: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-rare-find-appart-snow-leopard.mp4
+thumb: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-rare-find-appart-snow-leopard.png
 title: "Seven days of focus. Then this showed up | WildFocus"
 ---
 Seven days of focus. Then this showed up.

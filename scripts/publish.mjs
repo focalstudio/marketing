@@ -284,7 +284,10 @@ async function checkInstagram() {
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLISHED = join(ROOT, "published.json");
-export const MEDIA_BASE = "https://raw.githubusercontent.com/focalstudio/media/main/";
+// New media lives on the `media` branch of this repo. Files pushed before 2026-12 stay in the archived
+// focalstudio/media repo; their posts carry the full LEGACY_MEDIA_BASE URL.
+export const MEDIA_BASE = "https://raw.githubusercontent.com/focalstudio/marketing/media/";
+export const LEGACY_MEDIA_BASE = "https://raw.githubusercontent.com/focalstudio/media/main/";
 const BSKY = "https://bsky.social/xrpc";
 const THREADS_API = "https://graph.threads.net/v1.0";
 const IG_API = "https://graph.instagram.com/v21.0";
@@ -529,7 +532,7 @@ export function validate(post, byId) {
     if (v == null) continue;
     if (typeof v !== "string") errors.push(`${k} must be a path or URL`);
     else if (/^[a-z]+:/i.test(v) ? !/^https:\/\//.test(v) : v.startsWith("/") || v.split("/").includes("..")) {
-      errors.push(`${k} must be a path in focalstudio/media or an https URL`);
+      errors.push(`${k} must be a path on the media branch of focalstudio/marketing or an https URL`);
     } else if (k === "thumb" ? !isImage(v) : !isImage(v) && !isVideo(v)) {
       errors.push(`${k} must be ${k === "thumb" ? "an image" : "an image or video"} (by file extension)`);
     }

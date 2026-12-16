@@ -93,6 +93,7 @@ test("mediaFor adopts files already in the media repo and renders nothing", () =
   const seen = [];
   const m = mediaFor("wildfocus", "wildfocus-night-owls-appart", {
     has: (p) => (seen.push(p), true),
+    legacy: () => assert.fail("must not look in the legacy repo"),
     render: () => assert.fail("must not render"),
     push: () => assert.fail("must not push"),
   });
@@ -104,11 +105,26 @@ test("mediaFor renders and pushes when either file is missing", () => {
   const pushed = [];
   const m = mediaFor("wildfocus", "wildfocus-x-appart", {
     has: (p) => p.endsWith(".mp4"),
+    legacy: () => false,
     render: () => ({ mp4: "a.mp4", png: "a.png" }),
     push: (f) => (pushed.push(f), `wildfocus/${f}`),
   });
   assert.deepEqual(pushed, ["a.mp4", "a.png"]);
   assert.deepEqual(m, { mediaPath: "wildfocus/a.mp4", thumbPath: "wildfocus/a.png" });
+});
+
+test("mediaFor adopts files from the archived media repo as full URLs", () => {
+  const m = mediaFor("wildfocus", "wildfocus-night-owls-appart", {
+    has: () => false,
+    legacy: () => true,
+    render: () => assert.fail("must not render"),
+    push: () => assert.fail("must not push"),
+  });
+  assert.deepEqual(m, {
+    mediaPath: "https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-night-owls-appart.mp4",
+    thumbPath: "https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-night-owls-appart.png",
+    adopted: true,
+  });
 });
 
 test("every WildFocus clip has 3+ hooks, one title each, so a reused clip rotates its copy", async () => {

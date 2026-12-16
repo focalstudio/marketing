@@ -2,8 +2,8 @@
 stream: app
 platforms: [x, youtube, bluesky, tiktok, threads, instagram]
 at: 2026-11-17T20:00:00Z
-media: wildfocus/wildfocus-picnic-for-four-flat.mp4
-thumb: wildfocus/wildfocus-picnic-for-four-flat.jpg
+media: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-picnic-for-four-flat.mp4
+thumb: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-picnic-for-four-flat.jpg
 title: "Share the snack, not the screen | WildFocus"
 ---
 Share the snack, not the screen.
