@@ -2,8 +2,8 @@
 stream: app
 platforms: [x, youtube, bluesky, tiktok, threads, instagram]
 at: 2026-10-13T20:00:00Z
-media: wildfocus/wildfocus-meditate-lowpoly.mp4
-thumb: wildfocus/wildfocus-meditate-lowpoly.png
+media: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-meditate-lowpoly.mp4
+thumb: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-meditate-lowpoly.png
 title: "Stop scrolling. Breathe. | WildFocus"
 ---
 Stop scrolling. Breathe. Sit still long enough and someone joins you.

@@ -2,8 +2,8 @@
 stream: app
 platforms: [x, youtube, bluesky, tiktok, threads, instagram]
 at: 2026-10-30T20:00:00Z
-media: wildfocus/wildfocus-collect-appart-woodland.mp4
-thumb: wildfocus/wildfocus-collect-appart-woodland.png
+media: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-collect-appart-woodland.mp4
+thumb: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-collect-appart-woodland.png
 title: "Every 25 minutes, someone new moves in | WildFocus"
 ---
 Every 25 minutes of focus, someone new moves in.

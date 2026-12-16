@@ -1,5 +1,5 @@
 // Draft next week's app posts: pick clip x style x variant units that haven't been used, render
-// them, push the finals to focalstudio/media and write queue/<week>/*.md. Plain Node 22, no dependencies.
+// them, push the finals to the media branch of focalstudio/marketing and write queue/<week>/*.md. Plain Node 22, no dependencies.
 //
 //   node scripts/draft-week.mjs [--week 2026-W44] [--app wildfocus] [--dry-run [--weeks 4]]
 //
@@ -12,7 +12,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFi
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parsePost, parseYaml } from "./publish.mjs";
-import { destPath, hasRemote } from "./push-media.mjs";
+import { destPath, hasLegacy, hasRemote, legacyUrl } from "./push-media.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DAYS = { mon: 0, tue: 1, wed: 2, thu: 3, fri: 4, sat: 5, sun: 6 };
@@ -179,12 +179,14 @@ const base0 = (app, u) => `${app}-${key(u)}`;
 
 const pushMedia = (file, app) => sh("node", ["scripts/push-media.mjs", file, app]).match(/^media: (.+)$/m)[1];
 
-// Media for one unit: the files already in focalstudio/media if both are there (no render, no push), else render and push.
+// Media for one unit: the files already on the media branch if both are there, else the ones in the archived
+// focalstudio/media repo (as full URLs), with no render and no push; else render and push.
 // `deps` is injectable for tests.
-export function mediaFor(app, base, { has = hasRemote, render, push = pushMedia }) {
+export function mediaFor(app, base, { has = hasRemote, legacy = hasLegacy, render, push = pushMedia }) {
   const mp4 = destPath(`${base}.mp4`, app);
   const png = destPath(`${base}.png`, app);
   if (has(mp4) && has(png)) return { mediaPath: mp4, thumbPath: png, adopted: true };
+  if (legacy(mp4) && legacy(png)) return { mediaPath: legacyUrl(mp4), thumbPath: legacyUrl(png), adopted: true };
   const r = render();
   return { mediaPath: push(r.mp4, app), thumbPath: push(r.png, app) };
 }
@@ -258,7 +260,7 @@ export function main(argv) {
           const outDir = join(ROOT, "out", wk);
           mkdirSync(outDir, { recursive: true });
           media = mediaFor(id, base, { render: () => renderOne(id, u, cat.clips[u.clip].dur, outDir) });
-          if (media.adopted) console.log(`${id}: ${base} is already in the media repo; using it`);
+          if (media.adopted) console.log(`${id}: ${base} is already in the media repo or branch; using it`);
         }
         mkdirSync(join(queueDir, wk), { recursive: true });
         writeFileSync(join(queueDir, wk, `${base}.md`), postFile({ at: times[i], ...media, ...c }));

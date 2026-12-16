@@ -2,8 +2,8 @@
 stream: app
 platforms: [x, youtube, bluesky, tiktok, threads, instagram]
 at: 2026-10-26T21:00:00Z
-media: wildfocus/wildfocus-studio-intro.mp4
-thumb: wildfocus/wildfocus-studio-intro.jpg
+media: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-studio-intro.mp4
+thumb: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-studio-intro.jpg
 title: "Who we are: Focal Studio, calm apps that give you your time back | WildFocus"
 ---
 We're Focal Studio. We make calm apps that help you disconnect from the everyday noise and reconnect with your life and goals.

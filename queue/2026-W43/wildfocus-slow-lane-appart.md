@@ -2,8 +2,8 @@
 stream: app
 platforms: [x, youtube, bluesky, tiktok, threads, instagram]
 at: 2026-10-24T20:00:00Z
-media: wildfocus/wildfocus-slow-lane-appart.mp4
-thumb: wildfocus/wildfocus-slow-lane-appart.png
+media: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-slow-lane-appart.mp4
+thumb: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-slow-lane-appart.png
 title: "Nothing here is in a hurry | WildFocus"
 ---
 Nothing in this meadow is in a hurry. You don't have to be either.

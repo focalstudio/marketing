@@ -2,8 +2,8 @@
 stream: app
 platforms: [x, youtube, bluesky, tiktok, threads, instagram]
 at: 2026-10-22T20:00:00Z
-media: wildfocus/wildfocus-night-owls-appart.mp4
-thumb: wildfocus/wildfocus-night-owls-appart.png
+media: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-night-owls-appart.mp4
+thumb: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-night-owls-appart.png
 title: "Late night study session? You've got company | WildFocus"
 ---
 Late night study session? You've got company.

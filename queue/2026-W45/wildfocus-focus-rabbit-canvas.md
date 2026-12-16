@@ -2,8 +2,8 @@
 stream: app
 platforms: [x, youtube, bluesky, tiktok, threads, instagram]
 at: 2026-11-03T20:00:00Z
-media: wildfocus/wildfocus-focus-rabbit-canvas.mp4
-thumb: wildfocus/wildfocus-focus-rabbit-canvas.jpg
+media: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-focus-rabbit-canvas.mp4
+thumb: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-focus-rabbit-canvas.jpg
 title: "One rabbit, 25 minutes, phone down | WildFocus"
 ---
 This rabbit has 25 minutes to focus. Phone down, and someone new moves in.

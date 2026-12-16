@@ -2,8 +2,8 @@
 stream: app
 platforms: [x, youtube, bluesky, tiktok, threads, instagram]
 at: 2026-10-29T20:00:00Z
-media: wildfocus/wildfocus-rare-find-appart-red-panda.mp4
-thumb: wildfocus/wildfocus-rare-find-appart-red-panda.png
+media: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-rare-find-appart-red-panda.mp4
+thumb: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-rare-find-appart-red-panda.png
 title: "A week of focus, then something rare | WildFocus"
 ---
 A week of focus and something rare shows up in the meadow.

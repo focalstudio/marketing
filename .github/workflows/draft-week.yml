@@ -1,7 +1,7 @@
 name: draft-week
 
 # Fridays 06:00 UTC: writes one new story (paper and storybook styles), drafts next week's app posts (renders, pushes the finals
-# to focalstudio/media, writes queue/<week>/*.md) and opens the PR `chore: queue <week>`. The PR
+# to the media branch of focalstudio/marketing, writes queue/<week>/*.md) and opens the PR `chore: queue <week>`. The PR
 # merges itself (after its checks pass) only when every app has a `trust_from` date that has passed, never while its yml says `paused: true`.
 # Without `trust_from` the PR waits for a manual merge, which is the approval.
 # Nothing posts unless the PR merged: publish.yml runs on the merge. Run it with dry_run to list the picks.
@@ -102,7 +102,7 @@ jobs:
 
       - name: Draft next week
         env:
-          GH_TOKEN: ${{ steps.bot.outputs.token }}  # push-media.mjs writes to focalstudio/media
+          GH_TOKEN: ${{ steps.bot.outputs.token }}  # push-media.mjs writes to the media branch of focalstudio/marketing
         run: node scripts/draft-week.mjs --week "$WEEK" ${{ env.DRY == 'true' && '--dry-run' || '' }}
 
       - name: Validate the queue

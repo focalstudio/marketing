@@ -2,8 +2,8 @@
 stream: app
 platforms: [x, youtube, bluesky, tiktok, threads, instagram]
 at: 2026-10-23T20:00:00Z
-media: wildfocus/wildfocus-phone-down-appart-meadow.mp4
-thumb: wildfocus/wildfocus-phone-down-appart-meadow.png
+media: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-phone-down-appart-meadow.mp4
+thumb: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-phone-down-appart-meadow.png
 title: "They only come out when you put the phone down | WildFocus"
 ---
 They only come out when you put the phone down.

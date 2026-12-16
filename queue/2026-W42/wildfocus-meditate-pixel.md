@@ -2,8 +2,8 @@
 stream: app
 platforms: [x, youtube, bluesky, tiktok, threads, instagram]
 at: 2026-10-16T20:00:00Z
-media: wildfocus/wildfocus-meditate-pixel.mp4
-thumb: wildfocus/wildfocus-meditate-pixel.png
+media: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-meditate-pixel.mp4
+thumb: https://raw.githubusercontent.com/focalstudio/media/main/wildfocus/wildfocus-meditate-pixel.png
 title: "Phone down. Make a new friend. | WildFocus"
 ---
 Phone down. The rabbit's already breathing. Stay a while and make a new friend.
