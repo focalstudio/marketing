@@ -119,6 +119,16 @@ clips:
       - "Pomodoro break timer: five minutes off, with company | WildFocus"
       - "Take a 5 minute break: someone is already here | WildFocus"
       - "5 minute break: five minutes is enough | WildFocus"
+  done_for_today:
+    styles: [paper, storybook]
+    hooks:
+      - Four focus sessions is a good day. Then you're done.
+      - Focus, rest, and let the day end. The meadow will.
+      - You don't have to do more. Four sessions, then stop.
+    titles:
+      - "Pomodoro timer: four focus sessions and you're done for the day | WildFocus"
+      - "Focus timer that lets you stop: a calm end to the day | WildFocus"
+      - "Pomodoro routine: four sessions, then done for today | WildFocus"
 caption_cta: Free on iOS and Android.
 links:
   app_store: https://apps.apple.com/us/app/pomodoro-timer-wild-focus/id6768295599
