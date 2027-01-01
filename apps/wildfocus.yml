@@ -119,6 +119,16 @@ clips:
       - "Pomodoro break timer: five minutes off, with company | WildFocus"
       - "Take a 5 minute break: someone is already here | WildFocus"
       - "5 minute break: five minutes is enough | WildFocus"
+  falling_leaves:
+    styles: [paper, storybook]
+    hooks:
+      - Let the leaves fall. Nothing here needs catching up on.
+      - One 25-minute session while the leaves drift down.
+      - Autumn in the meadow, and nobody is in a hurry.
+    titles:
+      - "Cozy focus timer: let the leaves fall, nothing to catch up on | WildFocus"
+      - "25 minute focus timer with falling autumn leaves | WildFocus"
+      - "Cozy autumn study timer: nobody is in a hurry | WildFocus"
 caption_cta: Free on iOS and Android.
 links:
   app_store: https://apps.apple.com/us/app/pomodoro-timer-wild-focus/id6768295599
